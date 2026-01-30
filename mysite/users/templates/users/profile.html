@@ -1,0 +1,24 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<h2>User Profile</h2>
+
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <p class="{% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<p><strong>Username:</strong> {{ user.username }}</p>
+<p><strong>Email:</strong> {{ user.email }}</p>
+<p><strong>First Name:</strong> {{ user.first_name|default:"Not set" }}</p>
+<p><strong>Last Name:</strong> {{ user.last_name|default:"Not set" }}</p>
+
+<br>
+<a href="{% url 'logout' %}">Logout</a> | 
+<a href="{% url 'index' %}">Back to Home</a>
+{% endblock %}
