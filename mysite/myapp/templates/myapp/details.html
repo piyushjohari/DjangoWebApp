@@ -1,0 +1,13 @@
+{% extends "myapp/base.html" %}
+
+{% block content %}
+<h1>Item Details</h1>
+<p><strong>ID:</strong> {{ item.id }}</p>
+<p><strong>Name:</strong> {{ item.item_name }}</p>
+<p><strong>Description:</strong> {{ item.item_desc }}</p>
+<p><strong>Price:</strong> {{ item.item_price }}</p>
+<br>
+<a href="{% url 'update_item' item.id %}">Edit</a> |
+<a href="{% url 'delete_item' item.id %}">Delete</a> |
+<a href="{% url 'index' %}">Back to List</a>
+{% endblock %}

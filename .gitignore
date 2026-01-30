@@ -1,0 +1,12 @@
+# Ignore Python bytecode files
+__pycache__/
+*.pyc
+
+# Ignore SQLite database file
+db.sqlite3
+
+# Ignore macOS system files
+.DS_Store
+
+# Ignore log files
+*.log

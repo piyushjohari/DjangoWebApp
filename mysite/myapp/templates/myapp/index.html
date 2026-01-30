@@ -1,0 +1,12 @@
+<ul>
+    {% for item in items_list %}
+    <li>
+        <strong>ID:</strong> {{ item.id }} | <strong>Name:</strong> {{ item.item_name }}
+        <br>
+        <a href="{% url 'detail' item.id %}">View</a> |
+        <a href="{% url 'update_item' item.id %}">Edit</a> |
+        <a href="{% url 'delete_item' item.id %}">Delete</a>
+    </li>    
+    {% endfor %}
+</ul>
+
